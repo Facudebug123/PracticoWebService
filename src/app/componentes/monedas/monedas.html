@@ -1,0 +1,50 @@
+<div class="container d-flex justify-content-center mt-4">
+  <div class="card shadow" style="width: 320px; background-color: #003b6f">
+    <div class="card-header text-white text-center fs-3 fw-bold">Conversor De Divisas</div>
+
+    <div class="card-body">
+      <!-- Cantidad -->
+      <div class="mb-3">
+        <label class="form-label text-white"> Cantidad </label>
+
+        <input
+          type="number"
+          class="form-control"
+          placeholder="Cantidad"
+          name="amount"
+          [(ngModel)]="amount"
+        />
+      </div>
+
+      <!-- De -->
+      <div class="mb-3">
+        <label class="form-label" for="from" style="color: white"> De</label>
+
+        <select class="form-select" [(ngModel)]="from" name="from">
+          <option *ngFor="let moneda of monedas()" name="moneda" [value]="moneda[0]">
+            {{ moneda[1] }}
+          </option>
+        </select>
+      </div>
+
+      <!-- A -->
+      <div class="mb-3">
+        <label class="form-label text-white"> A </label>
+
+        <select class="form-select" [(ngModel)]="to" name="to">
+          <option *ngFor="let moneda of monedas()" name="moneda" [value]="moneda[0]">
+            {{ moneda[1] }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Resultado -->
+      <div class="mb-3">
+        <input type="text" class="form-control" readonly [value]="result()" />
+      </div>
+
+      <!-- Botón -->
+      <button class="btn btn-warning w-100 fw-bold" (click)="convert()">Convertir</button>
+    </div>
+  </div>
+</div>
